@@ -1,0 +1,37 @@
+{
+  "name": "bevflow",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev:api": "npm run dev -w @bevflow/backend",
+    "dev:management": "npm run dev -w management-web",
+    "dev:customer": "npm run dev -w customer-web -- --port 3001",
+    "dev:customer-mobile": "npm run start -w customer-mobile",
+    "dev:delivery-mobile": "npm run start -w delivery-mobile",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test:policy": "node --test backend/tests/policy.node.mjs",
+    "test": "npm run test --workspaces --if-present",
+    "format": "prettier --write .",
+    "seed": "npm run seed -w @bevflow/backend",
+    "test:e2e": "playwright test",
+    "format:check": "prettier --check .",
+    "typecheck:shared": "node scripts/check-shared.ts",
+    "dev:database": "npm run dev:database -w @bevflow/backend"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "@playwright/test": "^1.56.1",
+    "typescript": "^5.9.3"
+  },
+  "type": "module"
+}

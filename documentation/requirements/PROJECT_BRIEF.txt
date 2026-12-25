@@ -1,0 +1,1378 @@
+PROJECT TYPE:
+Enterprise Beverage Sales, Marketing and Distribution Management System.
+
+Act as a senior full-stack software engineer, experienced software
+architect, database engineer, UI/UX designer and DevOps engineer.
+
+Your task is to design and progressively develop a scalable,
+secure and production-ready beverage ordering, sales, marketing,
+inventory and distribution management platform.
+
+Do not only provide explanations or sample code. Create the actual
+project structure, install compatible dependencies, implement working
+features, configure the applications and test the implementation.
+
+==================================================
+1. PROJECT OVERVIEW
+==================================================
+
+BevFlow is a centralized enterprise platform for a beverage
+manufacturing company that operates multiple distribution branches.
+
+The platform must allow the company to manage finished products,
+production batches, warehouse inventory, branch operations, customer
+orders, payments, business credit, product deliveries, warehouse
+pickups, marketing campaigns and customer relationships.
+
+The system must support both:
+
+- B2B: Business-to-business customers.
+- B2C: Business-to-consumer customers.
+
+Business customers include distributors, wholesalers, retailers,
+supermarkets, hotels and restaurants.
+
+Individual customers can purchase drinks for personal consumption.
+
+Customers should independently browse products, select a distribution
+branch, place orders, make payments and track their orders through a
+website or mobile application.
+
+==================================================
+2. DEVELOPMENT ENVIRONMENT
+==================================================
+
+Before creating the project:
+
+- Inspect the existing workspace and installed development tools.
+- Check whether Node.js, npm and Git are installed.
+- Use a supported Node.js LTS release.
+- Use npm as the package manager.
+- Do not use pnpm.
+- Do not require Docker for local development.
+- Do not create the project inside a OneDrive directory.
+- If starting on Windows, prefer a normal development folder such as
+  C:\Projects\BevFlow, subject to the available workspace.
+- Use compatible stable dependency versions.
+- Consult official documentation when installing dependencies.
+- Do not overwrite existing files or repositories unnecessarily.
+- Initialize Git.
+- Create a comprehensive README.md.
+- Create .gitignore files.
+- Create .env.example files.
+- Never expose secrets or commit .env files.
+- Use ESLint and Prettier.
+- Use TypeScript throughout the project.
+
+Use npm workspaces for the monorepo where practical.
+
+==================================================
+3. TECHNOLOGY STACK
+==================================================
+
+MANAGEMENT WEBSITE:
+
+- Next.js with App Router
+- React
+- TypeScript
+- Tailwind CSS
+- Shadcn/UI
+- Lucide React
+- Geist font
+- TanStack Query
+- TanStack Table
+- Zustand
+- Axios
+- React Hook Form
+- Zod
+- Recharts
+- Sonner
+
+CUSTOMER WEBSITE:
+
+- Next.js with App Router
+- TypeScript
+- Tailwind CSS
+- Shadcn/UI
+- TanStack Query
+- Zustand
+- Axios
+- React Hook Form
+- Zod
+- Lucide React
+
+CUSTOMER MOBILE APPLICATION:
+
+- React Native
+- Expo
+- Expo Router
+- TypeScript
+- NativeWind
+- TanStack Query
+- Zustand
+- Axios
+- React Hook Form
+- Zod
+- Expo SecureStore
+- Expo SQLite
+- Expo Notifications
+- Expo Image Picker
+- Expo Location
+- Expo Image
+- Lucide React Native
+
+DELIVERY MOBILE APPLICATION:
+
+- React Native
+- Expo
+- Expo Router
+- TypeScript
+- NativeWind
+- TanStack Query
+- Zustand
+- Axios
+- Expo Location
+- Expo SecureStore
+- Expo SQLite
+- Expo Camera
+- Expo Notifications
+- Mapbox integration
+
+Keep the initial mobile applications compatible with Expo Go wherever
+possible. Document features that require an Expo development build,
+especially native map or background location functionality.
+
+BACKEND:
+
+- Node.js
+- Express.js
+- TypeScript
+- MongoDB
+- Mongoose
+- JWT authentication
+- bcrypt password hashing
+- Zod validation
+- Socket.io
+- Redis
+- BullMQ
+- Paystack
+- Brevo
+- Cloudinary
+- Swagger
+- Helmet
+- CORS
+- Express rate limiting
+- Pino structured logging
+- Multer or secure direct-upload integration
+
+TESTING:
+
+- Vitest or Jest
+- Supertest for backend API testing
+- Playwright for website end-to-end testing
+- React Testing Library
+
+DEPLOYMENT TARGETS:
+
+- Vercel for websites
+- Render for backend and background workers
+- MongoDB Atlas for the database
+- Managed Redis
+- Expo EAS for mobile application builds
+
+Do not deploy any services or create paid resources without approval.
+
+==================================================
+4. PROJECT FOLDER STRUCTURE
+==================================================
+
+Create the following monorepo structure:
+
+BevFlow/
+  frontend/
+    management-web/
+    customer-web/
+    customer-mobile/
+    delivery-mobile/
+
+  backend/
+    src/
+      config/
+      modules/
+      middleware/
+      integrations/
+      jobs/
+      sockets/
+      utils/
+      types/
+      docs/
+      app.ts
+      server.ts
+    tests/
+    package.json
+    tsconfig.json
+    .env.example
+
+  packages/
+    shared-types/
+    validation/
+    api-client/
+    constants/
+
+  documentation/
+    architecture/
+    database/
+    api/
+    requirements/
+    workflows/
+
+  package.json
+  .gitignore
+  README.md
+
+Use a modular monolith backend architecture.
+
+Each backend business module should contain appropriate files for:
+
+- Mongoose model
+- Controller
+- Service
+- Repository or data access layer
+- Routes
+- Validation schemas
+- TypeScript interfaces
+- Permissions
+- Automated tests
+
+Keep controllers thin. Business logic must be implemented inside
+service modules, not directly inside routes or controllers.
+
+==================================================
+5. USER ROLES
+==================================================
+
+Implement the following roles:
+
+- SUPER_ADMIN
+- EXECUTIVE
+- PRODUCTION_OFFICER
+- INVENTORY_DIRECTOR
+- BRANCH_MANAGER
+- WAREHOUSE_OFFICER
+- SALES_OFFICER
+- FINANCE_OFFICER
+- MARKETING_MANAGER
+- CUSTOMER_SUPPORT_OFFICER
+- LOGISTICS_OFFICER
+- DELIVERY_DRIVER
+- BUSINESS_CUSTOMER
+- INDIVIDUAL_CUSTOMER
+
+Implement granular role-based permissions and branch-level access.
+
+Employees must only access the branches and operations they have
+permission to manage.
+
+Do not rely on frontend route protection alone. Every protected
+backend endpoint must enforce authorization.
+
+==================================================
+6. ORGANIZATION AND BRANCH MANAGEMENT
+==================================================
+
+Implement:
+
+- Organization profile.
+- Multiple distribution branches.
+- Warehouse registration.
+- Branch addresses and operating hours.
+- Branch managers and employees.
+- Branch delivery zones.
+- Branch operating status.
+- Branch-specific inventory.
+- Branch-specific pricing.
+- Branch performance monitoring.
+- Branch transfer requests.
+- Branch delivery and pickup configurations.
+
+Headquarters must control the organization's main policies,
+product catalogue, branch creation and pricing boundaries.
+
+==================================================
+7. CUSTOMER MANAGEMENT
+==================================================
+
+Support two primary account categories:
+
+1. Individual customers.
+2. Business customers.
+
+Individual customer features:
+
+- Registration and login.
+- Customer profile.
+- Delivery address management.
+- Retail product pricing.
+- Shopping cart.
+- Order history.
+- Payment history.
+- Product returns.
+- Loyalty points.
+- Customer support.
+
+Business customer features:
+
+- Business account registration.
+- Business name and contact information.
+- Business category.
+- Supporting document upload.
+- Business verification workflow.
+- Wholesale pricing after approval.
+- Bulk ordering.
+- Credit application.
+- Credit account statement.
+- Multiple delivery addresses.
+- Outstanding payment records.
+- Repeat orders.
+
+Business verification must be approved by an authorized employee.
+
+Do not grant wholesale prices or credit privileges automatically
+when a business customer registers.
+
+Business verification and credit approval must be separate processes.
+
+==================================================
+8. PRODUCT AND PRODUCTION MANAGEMENT
+==================================================
+
+Headquarters can create and manage products.
+
+Implement:
+
+- Product categories.
+- Product names and descriptions.
+- Product images.
+- Product variants.
+- SKU and barcodes.
+- Bottle or can sizes.
+- Units per carton or pack.
+- Retail and wholesale pricing.
+- Minimum order quantities.
+- Returnable packaging requirements.
+- Product activation and deactivation.
+
+Production management must initially cover finished goods only.
+
+Implement:
+
+- Production batch numbers.
+- Production date.
+- Expiry date.
+- Manufactured quantity.
+- Quality inspection.
+- Approved stock.
+- Quarantined stock.
+- Rejected stock.
+- Production history.
+- Batch traceability.
+
+Do not implement raw material procurement or complete manufacturing
+ERP functionality in the initial version.
+
+==================================================
+9. BRANCH PRICING MANAGEMENT
+==================================================
+
+Headquarters must define approved minimum and maximum selling prices
+for relevant products and customer categories.
+
+Branch managers can configure local prices within approved limits.
+
+Implement:
+
+- Branch-specific product prices.
+- Retail pricing.
+- Wholesale pricing.
+- Distributor pricing.
+- Quantity-based discounts.
+- Scheduled price changes.
+- Exceptional price approval.
+- Price adjustment history.
+
+The backend must reject unauthorized prices.
+
+Orders must retain a snapshot of the confirmed product price,
+discounts and applicable charges at checkout.
+
+Existing confirmed orders must not change when future product
+prices are updated.
+
+==================================================
+10. INVENTORY MANAGEMENT
+==================================================
+
+Implement inventory per branch, warehouse, product variant and
+production batch.
+
+Maintain inventory quantities for:
+
+- Available stock.
+- Reserved stock.
+- In-transit stock.
+- Damaged stock.
+- Expired stock.
+- Quarantined stock.
+- Returned stock.
+
+Implement:
+
+- Stock receiving.
+- Stock transfers.
+- Stock adjustment approvals.
+- Physical stock counts.
+- Low-stock alerts.
+- Stock movement history.
+- Stock reservation.
+- Reservation expiration.
+- Product expiry alerts.
+- Batch-level tracking.
+
+Use FEFO inventory allocation for eligible products:
+First Expired, First Out.
+
+Use consistent base units to avoid discrepancies between bottles,
+packs and cartons.
+
+Never allow negative available inventory.
+
+Use atomic database operations and MongoDB transactions where needed.
+
+Configure MongoDB using a replica-set-capable deployment for
+transactions.
+
+Maintain an inventory movement ledger instead of modifying stock
+balances without recording the corresponding stock movement.
+
+==================================================
+11. BRANCH SELECTION AND PRODUCT ORDERING
+==================================================
+
+Customers must manually select their preferred distribution branch.
+
+After branch selection:
+
+- Display only products available through that branch.
+- Display branch-specific prices.
+- Display customer-category prices.
+- Display branch-supported delivery and pickup options.
+- Display relevant promotional offers.
+
+One order must belong to one branch.
+
+When customers change their selected branch, revalidate:
+
+- Cart items.
+- Product availability.
+- Prices.
+- Discounts.
+- Delivery options.
+- Packaging deposits.
+
+Implement full shopping cart and checkout functionality.
+
+The checkout process must include:
+
+1. Branch selection.
+2. Product selection.
+3. Quantity selection.
+4. Cart review.
+5. Promotion validation.
+6. Delivery or warehouse pickup selection.
+7. Delivery fee and packaging deposit calculation.
+8. Payment method selection.
+9. Order confirmation.
+
+The backend must independently calculate all order totals.
+
+Never trust product prices, discounts or totals supplied by the
+frontend.
+
+Store monetary amounts as integer minor currency units, such as kobo,
+to avoid floating-point calculation errors.
+
+Default currency: NGN.
+Default timezone: Africa/Lagos.
+
+==================================================
+12. ORDER MANAGEMENT
+==================================================
+
+Implement separate order, payment and fulfilment statuses.
+
+Order statuses should include:
+
+- PENDING
+- CONFIRMED
+- PROCESSING
+- FULFILLED
+- CANCELLED
+
+Payment statuses should include:
+
+- PENDING
+- UNDER_REVIEW
+- PAID
+- CREDIT_AUTHORIZED
+- FAILED
+- REJECTED
+- PARTIALLY_REFUNDED
+- REFUNDED
+
+Fulfilment statuses should include:
+
+- AWAITING_PROCESSING
+- PICKING
+- PACKING
+- READY_FOR_PICKUP
+- READY_FOR_DISPATCH
+- OUT_FOR_DELIVERY
+- PARTIALLY_FULFILLED
+- DELIVERED
+- COLLECTED
+- FAILED_DELIVERY
+- RETURNED
+
+Define explicit permitted status transitions.
+
+Reject invalid status transitions.
+
+Implement:
+
+- Unique order references.
+- Order invoices.
+- Order tracking.
+- Order cancellation.
+- Order event history.
+- Customer reorder functionality.
+- Partial fulfilment with customer approval.
+- Order rescheduling.
+- Stock reservation expiration.
+- Payment recovery workflows.
+
+Prevent orders from being processed without confirmed payment or
+authorized business credit.
+
+==================================================
+13. PAYMENT MANAGEMENT
+==================================================
+
+Implement three purchase methods:
+
+1. ONLINE_PAYMENT
+2. BANK_TRANSFER
+3. BUSINESS_CREDIT
+
+One order must use one purchase method.
+
+Do not support split payments within a single order.
+
+PAYSTACK:
+
+- Initialize payments on the backend.
+- Generate unique payment references.
+- Verify payment transactions.
+- Validate webhook signatures.
+- Process webhooks idempotently.
+- Validate transaction amount and currency.
+- Prevent duplicate transaction processing.
+- Handle failed payments and refunds.
+
+BANK TRANSFER:
+
+- Display approved company bank details.
+- Allow customers to upload payment evidence.
+- Record amount, reference and transaction date.
+- Notify finance officers.
+- Allow payment approval or rejection.
+- Record verification comments and rejection reasons.
+
+Do not confirm bank transfers based only on uploaded screenshots.
+Require verification against actual transaction records.
+
+Do not expose Paystack secret keys to frontend applications.
+
+==================================================
+14. BUSINESS CREDIT MANAGEMENT
+==================================================
+
+Only verified and explicitly approved business customers should have
+access to credit purchases.
+
+Implement:
+
+- Credit applications.
+- Credit approval and rejection.
+- Approved credit limits.
+- Repayment terms.
+- Outstanding credit balances.
+- Pending credit order commitments.
+- Credit purchase authorization.
+- Partial debt repayments.
+- Overdue payment notifications.
+- Credit account suspension.
+- Credit transaction history.
+- Customer account statements.
+
+Available credit must be calculated as:
+
+Approved credit limit
+minus outstanding debt
+minus pending credit commitments.
+
+Prevent multiple simultaneous orders from exceeding the approved
+credit limit.
+
+Use transactional updates and an auditable credit ledger.
+
+Keep actual money collected separate from credit sales and
+outstanding receivables.
+
+==================================================
+15. RETURNABLE BOTTLES AND CRATES
+==================================================
+
+Implement a separate returnable packaging management module.
+
+Track:
+
+- Packaging types.
+- Bottles issued.
+- Crates issued.
+- Empty bottles returned.
+- Empty crates returned.
+- Outstanding packaging quantities.
+- Damaged or lost packaging.
+- Deposits collected.
+- Deposit refunds.
+- Deposit balances.
+- Branch packaging inventory.
+
+Record the applicable packaging deposit during checkout.
+
+Verify returned packaging before approving refunds or adjustments.
+
+Maintain customer-specific packaging statements and transaction
+history.
+
+Prevent duplicate deposit refunds.
+
+==================================================
+16. DELIVERY MANAGEMENT
+==================================================
+
+Customers can choose company delivery or warehouse pickup.
+
+COMPANY DELIVERY:
+
+Implement:
+
+- Delivery addresses.
+- Delivery zones.
+- Delivery charges.
+- Delivery scheduling.
+- Vehicle registration.
+- Driver management.
+- Vehicle load capacities.
+- Delivery assignment.
+- Dispatch confirmation.
+- Route planning.
+- Customer notifications.
+- Delivery progress.
+- Proof of delivery.
+- Delivery confirmation codes.
+- Failed delivery handling.
+- Returned goods.
+
+The delivery mobile application must allow drivers to:
+
+- Authenticate securely.
+- View assigned deliveries.
+- View delivery addresses.
+- Open navigation.
+- Update delivery status.
+- Contact customers using approved contact information.
+- Confirm delivery using a customer confirmation code.
+- Submit delivery notes.
+- Report failed deliveries.
+- Capture authorized proof of delivery.
+
+Location tracking must be limited to authorized delivery operations.
+
+WAREHOUSE PICKUP:
+
+Implement:
+
+- Pickup branch selection.
+- Pickup scheduling.
+- Order preparation.
+- Pickup notifications.
+- Secure pickup QR code or confirmation code.
+- Collection verification.
+- Collection history.
+
+Confirmation codes must be single-use, time-limited and protected
+against excessive verification attempts.
+
+==================================================
+17. PRODUCT RETURNS AND REFUNDS
+==================================================
+
+Implement customer return requests for:
+
+- Wrong products.
+- Missing quantities.
+- Damaged goods.
+- Expired products.
+- Quality complaints.
+
+The return workflow must include:
+
+- Customer submission.
+- Customer support review.
+- Warehouse inspection.
+- Approval or rejection.
+- Finance refund approval where necessary.
+- Inventory adjustments.
+- Customer notification.
+
+Returned products must remain quarantined until inspection.
+
+All refunds, returns and adjustments must have audit records.
+
+==================================================
+18. MARKETING MANAGEMENT
+==================================================
+
+Marketing must be a central business module.
+
+Implement:
+
+- Marketing campaigns.
+- Product promotions.
+- Discount codes.
+- Bulk purchase offers.
+- Customer referral programmes.
+- Loyalty programmes.
+- Customer segmentation.
+- Customer acquisition tracking.
+- Abandoned cart reminders.
+- Customer purchase history analysis.
+- Restocking reminders.
+- Customer satisfaction surveys.
+- Campaign performance analytics.
+- Customer retention reports.
+
+Allow marketing employees to have unique referral identifiers.
+
+Attribute qualifying customer acquisitions and orders to referral
+sources where applicable.
+
+Allow branch-specific campaigns and customer-category-specific
+promotions.
+
+Avoid promoting unavailable or expired products.
+
+Respect customer communication preferences and unsubscribe requests.
+
+==================================================
+19. ADVANCED INTELLIGENCE FEATURES
+==================================================
+
+Design the architecture to support future implementation of:
+
+- AI demand forecasting.
+- Intelligent stock balancing.
+- Customer churn indicators.
+- Personalized product recommendations.
+- Automated marketing campaign suggestions.
+- Smart reorder reminders.
+- Sales forecasting.
+- Suspicious transaction detection.
+- AI-generated management reports.
+
+Start with rule-based recommendations and historical reporting.
+
+Do not present predictions as guaranteed outcomes.
+
+Make advanced AI features optional and feature-flagged until
+adequate data is available.
+
+==================================================
+20. NOTIFICATIONS AND COMMUNICATION
+==================================================
+
+Use Brevo for email notifications.
+
+Use Expo Notifications for mobile push notifications.
+
+Use Socket.io for relevant real-time application updates.
+
+Use BullMQ and Redis for background processing.
+
+Implement notifications for:
+
+- Account verification.
+- Business approval or rejection.
+- Order confirmation.
+- Payment approval or rejection.
+- Delivery assignment.
+- Shipment dispatch.
+- Successful delivery.
+- Pickup readiness.
+- Credit approval.
+- Overdue payments.
+- Stock replenishment.
+- Low inventory.
+- Product expiry.
+- Return request updates.
+- Authorized promotional campaigns.
+
+Use retry policies and deduplication for background notification jobs.
+
+==================================================
+21. MANAGEMENT WEBSITE DESIGN
+==================================================
+
+Design a modern, professional and original enterprise dashboard.
+
+Use:
+
+- Shadcn/UI components.
+- Tailwind CSS.
+- Lucide icons.
+- Geist typography.
+- Responsive sidebar navigation.
+- Accessible components.
+- Light and dark themes.
+- Skeleton loading states.
+- Data tables with filtering and pagination.
+- Charts and analytics.
+- Search functionality.
+- Confirmation dialogs.
+- Toast notifications.
+- Empty and error states.
+
+Suggested navigation:
+
+- Overview
+- Organizations and branches
+- Employees
+- Customers
+- Products
+- Production batches
+- Warehouses
+- Inventory
+- Stock transfers
+- Orders
+- Payments
+- Credit accounts
+- Packaging
+- Deliveries
+- Vehicles
+- Marketing
+- Returns
+- Customer support
+- Notifications
+- Reports
+- Audit logs
+- Settings
+
+Navigation and dashboards must respect employee permissions.
+
+Do not display sensitive statistics to unauthorized employees.
+
+==================================================
+22. CUSTOMER WEBSITE AND MOBILE APP DESIGN
+==================================================
+
+Develop a professional beverage shopping experience.
+
+Required screens:
+
+- Welcome and onboarding.
+- Registration.
+- Login.
+- Password recovery.
+- Business account verification.
+- Home.
+- Branch selection.
+- Product categories.
+- Product listings.
+- Product details.
+- Search and filters.
+- Cart.
+- Checkout.
+- Online payment.
+- Transfer evidence upload.
+- Credit purchase.
+- Order confirmation.
+- Order history.
+- Order tracking.
+- Credit account statement.
+- Packaging statement.
+- Loyalty rewards.
+- Notifications.
+- Account settings.
+- Delivery addresses.
+- Customer support.
+
+Use clean product photography and original interface designs.
+
+Do not create unnecessary decorative text or filler dashboard items.
+
+Use TanStack Query caching to reduce repetitive loading indicators.
+
+Cache non-sensitive catalogue data where appropriate.
+
+Always revalidate availability, prices and credit eligibility on the
+backend before final checkout.
+
+==================================================
+23. DATABASE COLLECTIONS
+==================================================
+
+Design properly indexed Mongoose schemas for:
+
+- Organization
+- Branch
+- Warehouse
+- User
+- Employee
+- Role
+- Permission
+- Customer
+- BusinessProfile
+- CustomerVerification
+- Address
+- Category
+- Product
+- ProductVariant
+- PriceRule
+- ProductionBatch
+- QualityInspection
+- Inventory
+- StockMovement
+- StockReservation
+- StockTransfer
+- StockCount
+- Cart
+- Order
+- OrderEvent
+- Invoice
+- Payment
+- PaymentEvidence
+- Refund
+- CreditNote
+- CreditApplication
+- CreditAccount
+- CreditTransaction
+- Repayment
+- PackagingType
+- PackagingMovement
+- DepositTransaction
+- Vehicle
+- Delivery
+- Pickup
+- Campaign
+- Promotion
+- Coupon
+- Referral
+- LoyaltyTransaction
+- ProductReturn
+- SupportTicket
+- Review
+- Notification
+- AuditLog
+- SystemSetting
+
+Use timestamps, appropriate references, compound indexes and unique
+constraints.
+
+Use soft deletion or deactivation where preserving financial or
+historical records is necessary.
+
+Do not allow ordinary users to delete completed transactions or
+audit logs.
+
+==================================================
+24. API REQUIREMENTS
+==================================================
+
+Use versioned REST APIs under:
+
+/api/v1
+
+Create appropriate endpoints for:
+
+/auth
+/users
+/roles
+/permissions
+/employees
+/organizations
+/branches
+/warehouses
+/customers
+/business-verifications
+/categories
+/products
+/prices
+/production-batches
+/inventory
+/stock-movements
+/stock-transfers
+/carts
+/orders
+/payments
+/credits
+/repayments
+/packaging
+/deposits
+/vehicles
+/deliveries
+/pickups
+/campaigns
+/coupons
+/referrals
+/loyalty
+/returns
+/refunds
+/support
+/notifications
+/reports
+/audit-logs
+/settings
+
+Implement:
+
+- Request validation.
+- Standardized success and error responses.
+- Pagination.
+- Searching.
+- Filtering.
+- Sorting.
+- Authorization.
+- Rate limiting.
+- Centralized error handling.
+- Swagger API documentation.
+
+Configure Swagger with Bearer JWT authentication so an authenticated
+developer can authorize once and test protected endpoints.
+
+==================================================
+25. SECURITY REQUIREMENTS
+==================================================
+
+Implement:
+
+- Secure password hashing.
+- Short-lived access tokens.
+- Refresh token rotation and revocation.
+- Secure web authentication cookies where appropriate.
+- Mobile token storage using SecureStore.
+- Role and permission validation.
+- Resource ownership checks.
+- Branch scope validation.
+- Input validation.
+- Request rate limiting.
+- Secure file uploads.
+- Payment webhook verification.
+- Audit logging.
+- Secret management.
+- Protection against NoSQL injection.
+- Sensitive information redaction from logs.
+
+Require additional authorization for sensitive operations such as:
+
+- Credit limit changes.
+- Refund approvals.
+- Significant stock adjustments.
+- Employee permission changes.
+- Exceptional price approvals.
+
+Separate the authority to request and approve sensitive financial
+or inventory adjustments where required.
+
+==================================================
+26. REPORTS AND ANALYTICS
+==================================================
+
+Implement reporting endpoints and dashboards for:
+
+- Total sales.
+- Revenue collected.
+- Outstanding business credit.
+- Sales by branch.
+- Sales by product.
+- Customer acquisition.
+- Repeat purchases.
+- Best-selling products.
+- Slow-moving products.
+- Stock availability.
+- Stock movement.
+- Expired and damaged products.
+- Outstanding bottles and crates.
+- Packaging deposits.
+- Marketing performance.
+- Delivery performance.
+- Payment reconciliation.
+
+Allow authorized users to export relevant reports as CSV or Excel.
+
+Use backend aggregation pipelines instead of transferring massive
+datasets to frontend applications.
+
+==================================================
+27. ENVIRONMENT CONFIGURATION
+==================================================
+
+Create documented environment examples for:
+
+NODE_ENV
+PORT
+MONGODB_URI
+REDIS_URL
+JWT_ACCESS_SECRET
+JWT_REFRESH_SECRET
+JWT_ACCESS_EXPIRY
+JWT_REFRESH_EXPIRY
+ALLOWED_ORIGINS
+PAYSTACK_SECRET_KEY
+PAYSTACK_PUBLIC_KEY
+BREVO_API_KEY
+BREVO_SENDER_EMAIL
+BREVO_SENDER_NAME
+CLOUDINARY_CLOUD_NAME
+CLOUDINARY_API_KEY
+CLOUDINARY_API_SECRET
+MAPBOX_ACCESS_TOKEN
+EXPO_ACCESS_TOKEN
+
+Use placeholder values only.
+
+Separate public frontend configuration from private backend secrets.
+
+Validate required environment variables at startup.
+
+Make optional integrations explicitly unavailable until configured,
+rather than silently pretending they are working.
+
+==================================================
+28. DEPENDENCY INSTALLATION
+==================================================
+
+Initialize each application using its official scaffolding tool.
+
+Use create-next-app for both Next.js applications.
+
+Use create-expo-app for both React Native applications.
+
+Initialize the Express TypeScript backend.
+
+Install the required backend dependencies, including:
+
+express
+mongoose
+dotenv
+cors
+helmet
+express-rate-limit
+bcrypt
+jsonwebtoken
+zod
+socket.io
+bullmq
+ioredis
+axios
+pino
+pino-http
+multer
+cloudinary
+swagger-jsdoc
+swagger-ui-express
+
+Install development dependencies for TypeScript, testing, linting,
+formatting and necessary type definitions.
+
+Initialize Shadcn/UI in the management and customer websites.
+
+Install shared frontend dependencies, including:
+
+@tanstack/react-query
+@tanstack/react-table
+axios
+zustand
+react-hook-form
+@hookform/resolvers
+zod
+lucide-react
+recharts
+sonner
+
+Install Expo-compatible dependencies using the appropriate
+Expo installation commands.
+
+Check dependency compatibility before installation.
+
+Do not use --force or --legacy-peer-deps as the default solution
+for dependency conflicts.
+
+Generate and preserve the package-lock.json file.
+
+Add root-level scripts to run, build, lint, type-check and test
+the relevant applications.
+
+==================================================
+29. DEVELOPMENT PHASES
+==================================================
+
+PHASE 1: FOUNDATION
+
+- Initialize the monorepo.
+- Install dependencies.
+- Configure TypeScript.
+- Configure environment validation.
+- Connect MongoDB.
+- Set up Express.
+- Configure structured logging.
+- Implement authentication.
+- Implement roles and permissions.
+- Implement organization, branch and warehouse management.
+- Configure Swagger.
+- Scaffold management, customer and delivery applications.
+- Build the initial management dashboard.
+- Write foundation tests.
+
+PHASE 2: PRODUCTS AND INVENTORY
+
+- Product catalogue.
+- Branch pricing.
+- Production batches.
+- Inventory ledger.
+- Stock reservations.
+- Stock transfers.
+
+PHASE 3: CUSTOMER ORDERING
+
+- Customer registration and verification.
+- Customer website.
+- Branch selection.
+- Shopping cart.
+- Checkout.
+- Order management.
+
+PHASE 4: FINANCIAL OPERATIONS
+
+- Paystack.
+- Payment evidence.
+- Business credit.
+- Repayments.
+- Packaging deposits.
+- Returns and refunds.
+
+PHASE 5: DISTRIBUTION
+
+- Fleet management.
+- Logistics.
+- Delivery application.
+- Warehouse pickup.
+- Proof of fulfilment.
+
+PHASE 6: CUSTOMER MOBILE APPLICATION
+
+- Customer mobile shopping experience.
+- Authentication.
+- Order tracking.
+- Push notifications.
+- Reordering.
+
+PHASE 7: MARKETING AND INTELLIGENCE
+
+- Campaigns.
+- Promotions.
+- Referrals.
+- Loyalty programmes.
+- Advanced analytics.
+- Demand forecasting foundations.
+
+PHASE 8: PRODUCTION READINESS
+
+- Integration tests.
+- End-to-end tests.
+- Security review.
+- Inventory concurrency tests.
+- Payment verification tests.
+- Credit limit concurrency tests.
+- Accessibility review.
+- Build and deployment documentation.
+
+==================================================
+30. IMPORTANT DEVELOPMENT INSTRUCTIONS
+==================================================
+
+- Do not attempt to implement the entire system in one unverified
+  operation.
+
+- Work phase by phase.
+
+- Implement actual functionality rather than fake buttons,
+  placeholder API endpoints or mock business logic.
+
+- Demo seed data may be provided for development but must not be
+  confused with production data.
+
+- Maintain documentation throughout development.
+
+- Include tests for critical business rules.
+
+- Run linting, TypeScript checks, tests and production builds
+  as applicable before completing each phase.
+
+- Fix discovered errors instead of hiding them.
+
+- Document any unavailable external integrations and required
+  configuration.
+
+- Never fabricate successful payments, notifications or deployments.
+
+- Maintain a progress document at documentation/PROGRESS.md.
+
+- Maintain a business rules document and a database design document.
+
+- At the end of each phase, provide a summary of completed features,
+  files created, dependencies installed, test results, remaining
+  issues and the next development phase.
+
+==================================================
+31. START DEVELOPMENT
+==================================================
+
+Begin by inspecting the workspace.
+
+Create the initial architecture and project folder structure.
+
+Install the required dependencies.
+
+Implement Phase 1 completely, including authentication, permissions,
+branch management and the frontend application foundations.
+
+Use a configurable development seed process for initial roles and
+an authorized admin account. Never hardcode production credentials.
+
+Ensure the applications can start locally.
+
+Run all available validation checks and tests.
+
+Stop at the end of Phase 1 and present the implementation report
+for review before proceeding to Phase 2.
