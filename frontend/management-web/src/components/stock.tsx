@@ -153,10 +153,16 @@ function pretty(value: unknown, key: string) {
       .join(', ');
   return String(value);
 }
-export function Stock({ user }: { user: SessionUser }) {
+export function Stock({
+  user,
+  initialAlert = '',
+}: {
+  user: SessionUser;
+  initialAlert?: string;
+}) {
   const can = (permission: string) => user.permissions.includes(permission);
   const visible = pages.filter((p) => can(p[2]));
-  const [tab, setTab] = useState(visible[0][0]);
+  const [tab, setTab] = useState(initialAlert ? 'inventory' : visible[0][0]);
   const selected = visible.find((p) => p[0] === tab) ?? visible[0];
   return (
     <>
@@ -171,20 +177,27 @@ export function Stock({ user }: { user: SessionUser }) {
           </Button>
         ))}
       </div>
-      <StockPage key={selected[0]} pageInfo={selected} user={user} />
+      <StockPage
+        key={selected[0]}
+        pageInfo={selected}
+        user={user}
+        initialAlert={initialAlert}
+      />
     </>
   );
 }
 function StockPage({
+  initialAlert,
   pageInfo,
   user,
 }: {
+  initialAlert: string;
   pageInfo: string[];
   user: SessionUser;
 }) {
   const [kind, title, , permission, create, columns] = pageInfo;
   const [page, setPage] = useState(1),
-    [alert, setAlert] = useState(''),
+    [alert, setAlert] = useState(kind === 'inventory' ? initialAlert : ''),
     [editor, setEditor] = useState<{
       fields: string;
       row?: Row;

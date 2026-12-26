@@ -3,6 +3,11 @@ test('administrator sets up a branch and warehouse using the live API', async ({
   page,
 }) => {
   await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(
+    'Every bottle',
+  );
+  await page.getByRole('link', { name: 'Sign in', exact: true }).click();
+  await expect(page).toHaveURL(/\/login$/);
   await expect(
     page.getByRole('heading', { name: 'Welcome back.' }),
   ).toBeVisible();
@@ -11,9 +16,23 @@ test('administrator sets up a branch and warehouse using the live API', async ({
     .getByLabel('Password', { exact: true })
     .fill('Browser-test-password-123!');
   await page.getByRole('button', { name: 'Sign in to workspace' }).click();
-  await expect(
-    page.getByRole('heading', { name: 'A clear view of your network.' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^Welcome, / })).toBeVisible();
+  await expect(page).toHaveURL(/\/dashboard$/);
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 850 });
+    await expect(
+      page.getByRole('heading', { name: 'Stock alerts' }),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  }
+  await page.getByRole('button', { name: /Low stock/ }).click();
+  await expect(page.getByLabel('Stock alerts')).toHaveValue('low');
+  await page
+    .getByRole('navigation')
+    .getByRole('button', { name: 'Overview' })
+    .click();
   await page.getByRole('button', { name: 'Products & stock' }).click();
   await page.getByRole('button', { name: 'Add record' }).click();
   await page.getByRole('dialog').getByLabel('Name').fill('Beverages');
@@ -86,6 +105,9 @@ test('administrator sets up a branch and warehouse using the live API', async ({
   });
   await page.getByRole('button', { name: 'Toggle navigation' }).click();
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();
+  await expect(page).toHaveURL(/\/login$/);
+  await page.goto('/dashboard');
+  await expect(page).toHaveURL(/\/login$/);
   await expect(
     page.getByRole('heading', { name: 'Welcome back.' }),
   ).toBeVisible();

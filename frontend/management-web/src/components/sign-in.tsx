@@ -3,11 +3,20 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { signInSchema, type SignInInput } from '@bevflow/validation';
 import { useState } from 'react';
-import { ArrowUpRight, ShieldCheck, Building2 } from 'lucide-react';
+import {
+  ArrowRight,
+  ShieldCheck,
+  Eye,
+  EyeOff,
+  Mail,
+  LockKeyhole,
+  LoaderCircle,
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { api, apiError } from '@/lib/api';
-export function SignIn({ onSuccess }: { onSuccess: () => void }) {
+export function SignIn() {
+  const [visible, setVisible] = useState(false);
   const [error, setError] = useState('');
   const {
     register,
@@ -18,71 +27,77 @@ export function SignIn({ onSuccess }: { onSuccess: () => void }) {
     setError('');
     try {
       await api.login(values);
-      onSuccess();
+      window.location.replace('/dashboard');
     } catch (e) {
       setError(apiError(e));
     }
   });
   return (
-    <main className="auth-page">
-      <section className="auth-story">
-        <div className="brand">
+    <main className="access">
+      <section className="scene">
+        <a href="/" className="brand" aria-label="BevFlow home">
           <span className="brand-mark">b.</span>BevFlow
-          <span className="brand-tag">WORKSPACE</span>
-        </div>
-        <div>
-          <p className="eyebrow">FROM THE FIRST BOTTLE. TO THE LAST MILE.</p>
+        </a>
+        <div className="caption">
           <h1>
-            Keep your
+            From warehouse
             <br />
-            business flowing.
+            to <em>storefront.</em>
           </h1>
-          <p className="story-copy">
-            One connected workspace for your people, branches, and the
-            operations that bring them together.
+          <p>
+            Manage stock, sales and deliveries across every branch in one
+            workspace.
           </p>
-          <div className="story-line">
-            <Building2 size={20} />
-            <span>Built for a growing distribution network</span>
-          </div>
         </div>
-        <p className="auth-foot">
-          Beverage operations, thoughtfully connected.
-        </p>
       </section>
-      <section className="auth-form-area">
-        <div className="auth-form">
-          <div className="small-icon">
-            <ShieldCheck size={24} />
-          </div>
-          <p className="eyebrow">YOUR OPERATIONS START HERE</p>
+      <section className="credentials">
+        <div className="login-panel">
+          <p className="portal">
+            <ShieldCheck size={17} /> Management portal
+          </p>
           <h2>Welcome back.</h2>
-          <p className="muted">Sign in to your BevFlow workspace.</p>
+          <p className="intro">Sign in to your BevFlow workspace.</p>
           <form onSubmit={submit} className="form-stack">
-            <label htmlFor="email">
-              Work email
-              <Input
-                id="email"
-                type="email"
-                autoComplete="email"
-                placeholder="you@company.com"
-                {...register('email')}
-              />
-            </label>
+            <div>
+              <label htmlFor="email">Work email</label>
+              <div className="entry">
+                <Mail size={18} />
+                <Input
+                  id="email"
+                  type="email"
+                  autoComplete="username"
+                  placeholder="you@company.com"
+                  aria-invalid={!!errors.email}
+                  {...register('email')}
+                />
+              </div>
+            </div>
             {errors.email && (
               <p role="alert" className="field-error">
                 {errors.email.message}
               </p>
             )}
-            <label htmlFor="password">
-              Password
-              <Input
-                id="password"
-                type="password"
-                autoComplete="current-password"
-                {...register('password')}
-              />
-            </label>
+            <div>
+              <label htmlFor="password">Password</label>
+              <div className="entry">
+                <LockKeyhole size={18} />
+                <Input
+                  id="password"
+                  type={visible ? 'text' : 'password'}
+                  placeholder="Enter your password"
+                  autoComplete="current-password"
+                  aria-invalid={!!errors.password}
+                  {...register('password')}
+                />
+                <button
+                  type="button"
+                  aria-label={visible ? 'Hide password' : 'Show password'}
+                  onClick={() => setVisible(!visible)}
+                >
+                  {visible ? <EyeOff size={19} /> : <Eye size={19} />}
+                </button>
+              </div>
+            </div>
             {errors.password && (
               <p role="alert" className="field-error">
                 {errors.password.message}
@@ -93,20 +108,19 @@ export function SignIn({ onSuccess }: { onSuccess: () => void }) {
                 {error}
               </p>
             )}
-            <Button
-              type="submit"
-              disabled={isSubmitting}
-              className="primary-action"
-            >
+            <Button type="submit" disabled={isSubmitting} className="enter">
               {isSubmitting ? 'Signing in…' : 'Sign in to workspace'}
-              <ArrowUpRight size={18} />
+              {isSubmitting ? (
+                <LoaderCircle className="animate-spin" size={18} />
+              ) : (
+                <ArrowRight size={18} />
+              )}
             </Button>
           </form>
-          <p className="signin-help">
-            Need access? Contact your organization administrator.
+          <p className="access-help">
+            <strong>Need access?</strong> Contact your administrator.
           </p>
         </div>
-        <p className="form-foot">Secure access · Your assigned branches only</p>
       </section>
     </main>
   );

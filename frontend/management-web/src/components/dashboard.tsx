@@ -1,4 +1,5 @@
 'use client';
+import { Overview } from './overview';
 import { Stock } from './stock';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -22,13 +23,13 @@ import {
   RefreshCw,
   ChevronLeft,
   ChevronRight,
-  Leaf,
+  Package,
 } from 'lucide-react';
 import type { ApiResponse, Branch, SessionUser } from '@bevflow/shared-types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { api, apiError } from '@/lib/api';
-import { SignIn } from './sign-in';
+import { redirect } from 'next/navigation';
 import { DataTable } from './data-table';
 import {
   ResourceDialog,
@@ -68,7 +69,7 @@ const navigation = [
   {
     id: 'stock',
     label: 'Products & stock',
-    icon: Warehouse,
+    icon: Package,
     permission: 'catalogue:read',
   },
   {
@@ -146,7 +147,9 @@ export function Dashboard() {
         navigation.find((n) => n.id === resource)?.permission ?? 'branch:read',
       ),
   });
-  function go(next: View) {
+  const [stockAlert, setStockAlert] = useState('');
+  function go(next: View, alert = '') {
+    setStockAlert(alert);
     setView(next);
     setSearch('');
     setPage(1);
@@ -172,14 +175,7 @@ export function Dashboard() {
         <div className="skeleton" />
       </main>
     );
-  if (!me.data)
-    return (
-      <SignIn
-        onSuccess={() => {
-          void me.refetch();
-        }}
-      />
-    );
+  if (!me.data) redirect('/login');
   const isEmployee = !['BUSINESS_CUSTOMER', 'INDIVIDUAL_CUSTOMER'].includes(
     me.data.role,
   );
@@ -353,132 +349,37 @@ export function Dashboard() {
         </header>
         <main className="main-content">
           {view === 'stock' ? (
-            <Stock user={me.data} />
+            <Stock user={me.data} initialAlert={stockAlert} />
           ) : (
             <>
-              <div className="page-heading">
-                <div>
-                  <p className="eyebrow">
-                    {view === 'overview'
-                      ? 'YOUR BUSINESS, CONNECTED'
-                      : 'OPERATIONS / ' + current.label.toUpperCase()}
-                  </p>
-                  <h1>
-                    {view === 'overview'
-                      ? 'A clear view of your network.'
-                      : current.label}
-                  </h1>
-                  <p className="muted">
-                    {view === 'overview'
-                      ? 'Manage the places and people that keep BevFlow moving.'
-                      : view === 'organizations'
+              {view === 'overview' ? (
+                <Overview
+                  user={me.data}
+                  go={go}
+                  addBranch={() => setEditing({ kind: 'branches' })}
+                  totals={{ branches, warehouses, employees }}
+                />
+              ) : (
+                <div className="page-heading">
+                  <div>
+                    <p className="eyebrow">
+                      OPERATIONS / {current.label.toUpperCase()}
+                    </p>
+                    <h1>{current.label}</h1>
+                    <p className="muted">
+                      {view === 'organizations'
                         ? 'The details that define your company.'
                         : 'View and manage records within your assigned scope.'}
-                  </p>
+                    </p>
+                  </div>
+                  <Button
+                    variant="outline"
+                    onClick={() => void cache.invalidateQueries()}
+                  >
+                    <RefreshCw size={15} />
+                    Refresh
+                  </Button>
                 </div>
-                <Button
-                  variant="outline"
-                  onClick={() => void cache.invalidateQueries()}
-                >
-                  <RefreshCw size={15} />
-                  Refresh
-                </Button>
-              </div>
-              {view === 'overview' && (
-                <>
-                  <section className="overview-banner">
-                    <div>
-                      <span className="banner-tag">
-                        <Leaf size={13} />
-                        WORKSPACE FOUNDATION
-                      </span>
-                      <h2>
-                        Great operations start
-                        <br />
-                        with strong connections.
-                      </h2>
-                      <p>
-                        Bring your branches, warehouses, and people into one
-                        place.
-                      </p>
-                      {can('branch:create') && (
-                        <Button
-                          onClick={() => setEditing({ kind: 'branches' })}
-                        >
-                          Add a branch
-                          <ArrowUpRight size={17} />
-                        </Button>
-                      )}
-                    </div>
-                    <div className="network-art" aria-hidden="true">
-                      <div className="network-orbit orbit-one" />
-                      <div className="network-orbit orbit-two" />
-                      <div className="network-center">
-                        <span>b.</span>
-                      </div>
-                      <div className="network-node node-one">
-                        <Warehouse size={25} />
-                      </div>
-                      <div className="network-node node-two">
-                        <Building2 size={25} />
-                      </div>
-                      <div className="network-node node-three">
-                        <Users size={25} />
-                      </div>
-                    </div>
-                  </section>
-                  <section className="stats-grid" aria-label="Workspace totals">
-                    {[
-                      {
-                        label: 'Distribution branches',
-                        result: branches,
-                        permission: 'branch:read',
-                        icon: Building2,
-                        view: 'branches',
-                      },
-                      {
-                        label: 'Warehouses',
-                        result: warehouses,
-                        permission: 'warehouse:read',
-                        icon: Warehouse,
-                        view: 'warehouses',
-                      },
-                      {
-                        label: 'Team members',
-                        result: employees,
-                        permission: 'employee:read',
-                        icon: Users,
-                        view: 'employees',
-                      },
-                    ]
-                      .filter((item) => can(item.permission))
-                      .map((item) => (
-                        <button
-                          className="stat-card"
-                          key={item.label}
-                          onClick={() => go(item.view as View)}
-                        >
-                          <div className="stat-top">
-                            <span>{item.label}</span>
-                            <item.icon size={19} />
-                          </div>
-                          <strong>
-                            {item.result.isError
-                              ? '—'
-                              : (item.result.data?.meta?.total ?? '…')}
-                          </strong>
-                          <div className="stat-bottom">
-                            <span>
-                              {item.result.isError
-                                ? 'Unable to load'
-                                : 'Within your access scope'}
-                            </span>
-                            <ArrowUpRight size={16} />
-                          </div>
-                        </button>
-                      ))}
-                  </section>
-                </>
               )}
               {view === 'organizations' ? (
                 <section className="content-card organization-card">
@@ -540,11 +441,12 @@ export function Dashboard() {
                     <div>
                       <h2>
                         {view === 'overview'
-                          ? 'Your branch network'
+                          ? 'Branch directory'
                           : current.label}
                       </h2>
                       <p className="muted">
-                        {records.data?.meta?.total ?? 0} records in your scope
+                        {records.data?.meta?.total ?? 0}{' '}
+                        {view === 'overview' ? 'branches' : 'records'}
                       </p>
                     </div>
                     {view === 'overview' ? (
@@ -625,9 +527,7 @@ export function Dashboard() {
                     <div className="empty-state">
                       <MapPin size={32} />
                       <h3>
-                        {search
-                          ? 'No matching records.'
-                          : 'A fresh start for your network.'}
+                        {search ? 'No matching records.' : 'No records yet.'}
                       </h3>
                       <p>
                         {search
